@@ -1,1 +1,43 @@
+# Dépendances npm (réinstallables avec "npm install")
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Éditeurs / IDE
 .vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Fichiers système
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Rapports et fichiers temporaires
+*.log
+lighthouse-*.json
+lighthouse-*.html
+*.report.json
+*.report.html
+.cache/
+tmp/
+*.tmp
+*.bak
+# Archives de déploiement
+*.zip

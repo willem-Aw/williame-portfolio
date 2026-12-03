@@ -1,5 +1,5 @@
-// import { IntersectionObservers, translationObserver, setHeaderShadow, fadeObserver, revealObserver, validate_email, toggleDarkMode } from './fonctions/fonctions.js';
-import { CustomObserver, handleSectionIntersect, handleScrollUpIntersect, setHeaderShadow, validate_email, toggleDarkMode } from './fonctions/fonctions.js';
+// import { IntersectionObservers, translationObserver, setHeaderShadow, fadeObserver, revealObserver, validate_email, toggleDarkMode } from './fonctions/fonctions.js?v=61ed3f1f53';
+import { CustomObserver, handleSectionIntersect, handleScrollUpIntersect, validate_email, toggleDarkMode } from './fonctions/fonctions.js?v=61ed3f1f53';
 
 const btnThemeToggler = document.querySelector("#toggle-mode");
 const navMenu = document.getElementById('nav-menu');
@@ -23,17 +23,39 @@ const projects_elements = document.querySelectorAll('#projects .projects__contai
 const servicesCards = document.querySelectorAll('#services .services__card');
 
 /**
- * initialize emailJs
+ * EmailJS : chargé seulement quand le visiteur commence à remplir le formulaire
+ * (ou l'envoie), au lieu de charger un script tiers à chaque visite.
  */
-(function () {
-    try {
-        emailjs.init({
-            publicKey: "Vp1AX-aslbvjjPVe5",
-        });
-    } catch (error) {
-        console.log(error.message)
-    }
-})();
+// Copie locale de @emailjs/browser (plus de CDN tiers). Chemin résolu depuis ce module,
+// donc valable pour / et /en/.
+const EMAILJS_SRC = new URL('./vendor/emailjs-4.4.1.min.js', import.meta.url).href;
+// Trusted Types (en-tête CSP "require-trusted-types-for 'script'") : seule cette URL est autorisée
+const scriptUrlPolicy = window.trustedTypes?.createPolicy('emailjs-loader', {
+    createScriptURL: (url) => {
+        if (url !== EMAILJS_SRC) throw new TypeError('Script URL not allowed: ' + url);
+        return url;
+    },
+});
+let emailjsPromise = null;
+const loadEmailJS = () => {
+    if (emailjsPromise) return emailjsPromise;
+    emailjsPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = scriptUrlPolicy ? scriptUrlPolicy.createScriptURL(EMAILJS_SRC) : EMAILJS_SRC;
+        script.async = true;
+        script.onload = () => {
+            window.emailjs.init({ publicKey: "Vp1AX-aslbvjjPVe5" });
+            resolve(window.emailjs);
+        };
+        script.onerror = () => {
+            emailjsPromise = null; // permet de réessayer
+            reject(new Error('EmailJS could not be loaded'));
+        };
+        document.head.appendChild(script);
+    });
+    return emailjsPromise;
+};
+contactForm.addEventListener('focusin', () => loadEmailJS().catch(() => {}), { once: true });
 
 /* Menu show */
 if (navToggle) {
@@ -67,8 +89,19 @@ const scrollUpObserver = new IntersectionObserver(handleScrollUpIntersect, {
 scrollUpObserver.observe(allSections[0]);
 
 
-window.addEventListener('scroll', () => setHeaderShadow(topHeader, mainContent))
-setHeaderShadow(topHeader, mainContent)
+// Ombre du header : une vérification par image au lieu d'un nouvel
+// IntersectionObserver créé à chaque événement scroll.
+let shadowTicking = false;
+const updateHeaderShadow = () => {
+    if (shadowTicking) return;
+    shadowTicking = true;
+    requestAnimationFrame(() => {
+        topHeader.classList.toggle('set-shadow', mainContent.getBoundingClientRect().top < -120);
+        shadowTicking = false;
+    });
+};
+window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+updateHeaderShadow();
 
 /**
  * show menu on up scroll up and hide on scroll down
@@ -85,7 +118,7 @@ window.addEventListener("scroll", () => {
     }
     // Set the last scroll position to the current scroll position
     lastScrollPosition = currentScrollPosition;
-})
+}, { passive: true })
 // Dark and light theme
 const darkTheme = "dark-theme";
 const getCurrentTheme = () => document.body.classList.contains(darkTheme);
@@ -127,7 +160,7 @@ function sendMail(e) {
     }
 
     btnSend.disabled = true
-    emailjs.sendForm('service_t738uba', 'template_o69ay3u', '#contact-form').then(() => {
+    loadEmailJS().then((emailjs) => emailjs.sendForm('service_t738uba', 'template_o69ay3u', '#contact-form')).then(() => {
         showReport(MESSAGES.success)
         contactForm.reset()
         setTimeout(() => {
@@ -208,14 +241,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Une seule mise à jour par image affichée : on lit les positions
+    // (getBoundingClientRect) au bon moment, sans forcer de recalcul de mise en page.
+    let ticking = false;
+    const scheduleUpdate = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            updateActiveItem();
+            ticking = false;
+        });
+    };
+
     // Initial setup
-    updateActiveItem();
+    scheduleUpdate();
 
     // Update on scroll
-    window.addEventListener('scroll', updateActiveItem);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
 
     // Also update on window resize
-    window.addEventListener('resize', updateActiveItem);
+    window.addEventListener('resize', scheduleUpdate);
 
     // Add click functionality to items
     // leftItems.forEach(item => {

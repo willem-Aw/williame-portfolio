@@ -32,15 +32,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://aristude.com/assets/images/og-aristude.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&family=Roboto+Condensed:wght@300..700&display=swap">
+  <!-- Polices hébergées sur le site, préchargées (crossorigin obligatoire pour les polices) -->
+  <link rel="preload" href="assets/fonts/roboto-condensed-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preload" as="image" href="assets/images/ProfileWilliame-310x291.webp"
+  <link rel="preload" as="image" fetchpriority="high" href="assets/images/ProfileWilliame-310x291.webp"
     imagesrcset="assets/images/ProfileWilliame-310x291.webp 310w, assets/images/ProfileWilliame-620x582.webp 620w"
-    imagesizes="(max-width: 400px) 100vw, (max-width: 768px) 40vw, 310px">
-  <link rel="stylesheet" href="assets/css/style.css" />
+    imagesizes="(max-width: 350px) 250px, (max-width: 380px) 290px, 310px">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=87a0586284" />
   <link rel="icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png" />
 
@@ -210,7 +209,7 @@
             <div class="home__profil">
               <img src="assets/images/ProfileWilliame-310x291.webp"
                 srcset="assets/images/ProfileWilliame-310x291.webp 310w, assets/images/ProfileWilliame-620x582.webp 620w"
-                sizes="(max-width: 400px) 100vw, (max-width: 768px) 40vw, 310px"
+                sizes="(max-width: 350px) 250px, (max-width: 380px) 290px, 310px"
                 alt="Portrait d'Aristude Williame, développeur WordPress et PrestaShop" width="310" height="291"
                 fetchpriority="high" decoding="async" />
             </div>
@@ -788,21 +787,22 @@
               <path
                 d="M21 3C21.5523 3 22 3.44772 22 4V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V19H20V7.3L12 14.5L2 5.5V4C2 3.44772 2.44772 3 3 3H21ZM8 15V17H0V15H8ZM5 10V12H0V10H5ZM19.5659 5H4.43414L12 11.8093L19.5659 5Z" />
             </svg> Envoyer un message</h3>
-          <form action="" class="contact__form" id="contact-form" novalidate>
+          <form action="" class="contact__form" id="contact-form" novalidate toolname="contacter_aristude"
+            tooldescription="Envoie un message à Aristude Williame, développeur WordPress et PrestaShop freelance, pour un devis, une question ou un projet.">
             <div class="contact__form-group">
               <label class="contact__form-tag" for="contact-form-name">Nom</label>
               <input type="text" name="user_name" required placeholder="Votre nom" class="contact__form-input"
-                id="contact-form-name" autocomplete="name" />
+                toolparamdescription="Nom et prénom de la personne qui écrit" id="contact-form-name" autocomplete="name" />
             </div>
             <div class="contact__form-group">
               <label class="contact__form-tag" for="contact-form-email">E-mail</label>
               <input type="email" name="user_email" required placeholder="vous@exemple.com" class="contact__form-input"
-                id="contact-form-email" autocomplete="email" />
+                toolparamdescription="Adresse e-mail où recevoir la réponse" id="contact-form-email" autocomplete="email" />
             </div>
             <div class="contact__form-group contact__form-area">
               <label class="contact__form-tag" for="contact-form-message">Message</label>
               <textarea name="message" class="contact__form-textarea" placeholder="Bonjour, j'aurais besoin d'un site…"
-                required id="contact-form-message"></textarea>
+                required toolparamdescription="Description du besoin ou du projet" id="contact-form-message"></textarea>
             </div>
             <p class="contact__report" id="contact-report" role="status" aria-live="polite"></p>
             <button class="contact__form-submit" id="contact-form-submit" type="submit">Envoyer <svg aria-hidden="true"
@@ -855,8 +855,7 @@
       </path>
     </svg></a>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-  <script src="assets/js/main.js" type="module"></script>
+  <script src="assets/js/main.js?v=879276eb4e" type="module"></script>
 </body>
 
 </html>

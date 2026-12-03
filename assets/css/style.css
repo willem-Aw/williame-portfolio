@@ -1,11 +1,52 @@
-/*Fonts : chargées via <link> dans index.html (plus rapide qu'un @import)*/
+/*
+ * Polices hébergées sur le site (plus de Google Fonts : aucune requête bloquante
+ * vers un autre domaine). Les deux fichiers sont préchargés dans le <head>.
+ * font-display: optional : si la police n'est pas là au premier affichage, le
+ * navigateur garde la police de secours sans jamais permuter -> aucun décalage
+ * de mise en page (CLS). Elle sera en cache pour la page suivante.
+ */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("../fonts/lora-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto Condensed";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("../fonts/roboto-condensed-latin-wght.woff2") format("woff2");
+}
+
+/* Polices de secours ajustées aux mesures de Lora / Roboto Condensed :
+   même largeur moyenne et même hauteur de ligne, donc même mise en page. */
+@font-face {
+  font-family: "Lora Fallback";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif");
+  size-adjust: 115.59%;
+  ascent-override: 87.03%;
+  descent-override: 23.70%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Condensed Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 88.49%;
+  ascent-override: 104.85%;
+  descent-override: 27.59%;
+  line-gap-override: 0%;
+}
 
 /*Variable*/
 :root {
   --header-height: 2.7rem;
   /*fonts variables*/
-  --body-font-familly: "Roboto Condensed", sans-serif;
-  --title-font-familly: "Lora", serif;
+  --body-font-familly: "Roboto Condensed", "Roboto Condensed Fallback", sans-serif;
+  --title-font-familly: "Lora", "Lora Fallback", serif;
   --extra-big-font-size: 3rem;
   --big-font-size: 1.75rem;
   --medium-font-size: 1.25rem;
@@ -48,13 +89,6 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-}
-
-/* register property to css */
-@property --grd-deg {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: -90deg;
 }
 
 html {
@@ -544,7 +578,6 @@ body:not(.dark-theme) .home__blob::after {
   /* border: 3px solid transparent; */
   isolation: isolate;
   /* the isolation will create a new stacking element */
-  animation: glow 5s linear infinite;
 
   &::after,
   &::before {
@@ -556,10 +589,14 @@ body:not(.dark-theme) .home__blob::after {
   &::after {
     /* due to isolation : this pseudo-element only come behind its content not the element itself */
     z-index: -2;
-    background: conic-gradient(from var(--grd-deg), var(--gradient-color-profile));
+    background: conic-gradient(from -90deg, var(--gradient-color-profile));
     filter: blur(2rem);
     opacity: 1;
     inset: 0;
+    /* On fait tourner le calque (transform) au lieu d'animer une variable CSS :
+       la rotation est gérée par le GPU, sans repeindre le flou à chaque image. */
+    will-change: transform;
+    animation: glow 5s linear infinite;
   }
 
   &::before {
@@ -572,12 +609,14 @@ body:not(.dark-theme) .home__blob::after {
 
 
 @keyframes glow {
-  from {
-    --grd-deg: -90deg;
-  }
-
   to {
-    --grd-deg: 270deg;
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__profil::after {
+    animation: none;
   }
 }
 

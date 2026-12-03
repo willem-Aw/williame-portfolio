@@ -1,0 +1,33 @@
+# Aristude Williame – Freelance WordPress & PrestaShop Developer
+
+> Aristude Williame is a freelance web developer based in Antananarivo, Madagascar (UTC+3), working remotely with clients worldwide in English and French. He builds custom WordPress themes, WooCommerce and PrestaShop stores, turns Figma/Adobe XD designs into code, and maintains and speeds up existing sites.
+
+This is a one-page portfolio, available in English and French. To contact Aristude, use the contact form on either page, email awwillem@gmail.com, or message him on LinkedIn.
+
+## Pages
+
+- [Portfolio (English)](https://aristude.com/en/): services, skills, experience, selected projects, FAQ and contact form
+- [Portfolio (French)](https://aristude.com/): the same content in French
+- [Résumé (English, PDF)](https://aristude.com/assets/docs/CV-Aristude-Williame-EN.pdf)
+- [Résumé (French, PDF)](https://aristude.com/assets/docs/CV-Aristude-Williame-FR.pdf)
+
+## Services
+
+- Custom WordPress themes coded from a design, with ACF or Gutenberg blocks
+- Online stores with WooCommerce or PrestaShop: catalog, checkout, modules, theme
+- Design to code: responsive, accessible pages from Figma or Adobe XD; MJML emails
+- Maintenance and performance: updates, fixes, PageSpeed optimization
+- Takeover of existing WordPress or PrestaShop sites
+
+## Selected work
+
+- [Magency](https://github.com/willem-Aw/magency): custom WordPress theme for a real estate agency (custom post type, taxonomies, ACF, custom queries)
+- [SnapScroll](https://willem-aw.github.io/easyscrollsnap/): dependency-free horizontal scroll snapping library
+- [TextReveal](https://github.com/willem-Aw/TextReveal): line-by-line text reveal animation in vanilla JavaScript
+
+## Contact
+
+- [Contact form](https://aristude.com/en/#contact)
+- Email: awwillem@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/aristude-williame/)
+- [GitHub](https://github.com/willem-Aw)

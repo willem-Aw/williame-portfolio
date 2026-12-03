@@ -1,0 +1,12 @@
+{
+  "name": "williame-portfolio",
+  "private": true,
+  "description": "Portfolio aristude.com – site statique",
+  "scripts": {
+    "build": "npm run build:css && node scripts/version-assets.mjs",
+    "build:css": "lightningcss --minify --targets \"defaults\" assets/css/style.css -o assets/css/style.min.css"
+  },
+  "devDependencies": {
+    "lightningcss-cli": "^1.30.0"
+  }
+}
