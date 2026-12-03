@@ -98,32 +98,48 @@ if (selectedTheme) {
 btnThemeToggler.addEventListener('click', () => toggleDarkMode(document.body, btnThemeToggler, darkTheme, getCurrentTheme));
 
 // Sending e-mail
+const isEnglish = document.documentElement.lang === 'en';
+const MESSAGES = isEnglish ? {
+    invalid: 'Please fill in every field with a valid email address.',
+    success: 'Thank you, your message has been sent. I will get back to you soon.',
+    failure: 'Sending failed. You can email me directly at awwillem@gmail.com.',
+} : {
+    invalid: 'Merci de remplir tous les champs avec une adresse e-mail valide.',
+    success: 'Merci, votre message a bien été envoyé. Je vous réponds rapidement.',
+    failure: "L'envoi a échoué. Vous pouvez m'écrire directement à awwillem@gmail.com.",
+};
+const showReport = (message, isError = false) => {
+    report.innerText = message
+    report.classList.toggle('error', isError)
+    report.classList.add('show')
+}
+
 function sendMail(e) {
     e.preventDefault()
-    // check values
-    if (!(validate_email(senderMail)) && senderName === "" && senderMessage === "") {
-        report.innerText = 'Veuillez vérifier les champs'
-        report.classList.add('error')
-        report.classList.add('show')
-    } else {
-        // emailjs.sendForm('service_2l932je', 'template_o69ay3u', '#contact-form').then(() => {
-        emailjs.sendForm('service_t738uba', 'template_o69ay3u', '#contact-form').then(() => {
-            report.classList.remove('error')
-            report.classList.add('show')
-            report.innerText = "Success"
+    const name = senderName.value.trim()
+    const mail = senderMail.value.trim()
+    const message = senderMessage.value.trim()
 
-            setTimeout(() => {
-                report.classList.remove('show')
-                report.innerText = ""
-            }, 4000);
-        }, (error) => {
-            console.log('Something went wrong!' + error);
-        })
-
-        senderName.value = ''
-        senderMail.value = ''
-        senderMessage.value = ''
+    // Tous les champs sont obligatoires et l'e-mail doit être valide
+    if (!name || !message || !validate_email(mail)) {
+        showReport(MESSAGES.invalid, true)
+        return
     }
+
+    btnSend.disabled = true
+    emailjs.sendForm('service_t738uba', 'template_o69ay3u', '#contact-form').then(() => {
+        showReport(MESSAGES.success)
+        contactForm.reset()
+        setTimeout(() => {
+            report.classList.remove('show')
+            report.innerText = ''
+        }, 6000)
+    }, (error) => {
+        console.log('EmailJS error: ', error)
+        showReport(MESSAGES.failure, true)
+    }).finally(() => {
+        btnSend.disabled = false
+    })
 }
 contactForm.addEventListener('submit', sendMail)
 
@@ -240,6 +256,9 @@ const customObserver = new CustomObserver(configs);
 
 customObserver.observeElement(skillContent, 'translation');
 customObserver.observeElement(qualification_element, 'fade');
-customObserver.observeElement(qualification_element, 'fade');
 customObserver.observeElements(projects_elements, 'reveal');
 customObserver.observeElements(servicesCards, 'fade');
+
+/* Année du copyright à jour automatiquement */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();

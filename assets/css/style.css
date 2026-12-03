@@ -1,7 +1,4 @@
-/*Fonts*/
-@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Flow+Rounded&display=swap");
+/*Fonts : chargées via <link> dans index.html (plus rapide qu'un @import)*/
 
 /*Variable*/
 :root {
@@ -1967,4 +1964,277 @@ a:focus-visible {
   .services__description {
     font-size: var(--small-font-size);
   }
+}
+
+/* =====================================================================
+   Ajouts refonte 2026 – même palette, mêmes variables
+   ===================================================================== */
+
+/* Lien d'évitement (accessibilité) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 999;
+  padding: .5rem 1rem;
+  border-radius: var(--r-border-radius);
+  background: var(--title-color);
+  color: var(--body-color);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Accroche au-dessus du H1 */
+.home__eyebrow {
+  margin-bottom: .75rem;
+  font-size: var(--small-font-size);
+  letter-spacing: .08rem;
+  text-transform: uppercase;
+}
+
+.home__title+p {
+  line-height: 1.5;
+  letter-spacing: .02rem;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.home__social-info {
+  flex-wrap: wrap;
+}
+
+/* Bouton principal plein */
+.home__social-info>a.home__cta {
+  background: var(--title-color);
+  border-color: var(--title-color);
+  color: var(--body-color);
+}
+
+.home__social-info>a.home__cta:hover {
+  opacity: .9;
+}
+
+/* Services : icônes SVG au lieu de <i> */
+.services__card>svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto .75rem;
+  color: var(--title-color);
+  transition: transform calc(var(--animation-duration) - 0.1s);
+}
+
+.services__card:hover>svg {
+  transform: rotate(360deg);
+}
+
+.services__title {
+  font-size: calc(var(--medium-font-size) - .1rem);
+  margin-bottom: 1rem;
+}
+
+.services__description {
+  line-height: 1.45;
+}
+
+@media screen and (min-width: 1150px) {
+  .services__container {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: 3rem;
+  }
+}
+
+/* Parcours */
+.qualification__title svg,
+.contact__title svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.qualification__name {
+  margin-bottom: .5rem;
+}
+
+.qualification__desc {
+  max-width: 30rem;
+  margin-top: .5rem;
+  font-size: var(--small-font-size);
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* FAQ */
+.faq__container {
+  max-width: 760px;
+  display: grid;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 900px) {
+  .faq__container {
+    margin-inline: auto;
+  }
+}
+
+.faq__item {
+  background-color: var(--container-color);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+.faq__item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--title-font-familly);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: transform calc(var(--animation-duration) - 0.1s);
+}
+
+.faq__item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__item p {
+  margin-top: .75rem;
+  line-height: 1.6;
+  font-size: calc(var(--small-font-size) + .1rem);
+}
+
+/* Contact */
+.contact__intro {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  max-width: 28rem;
+}
+
+.footer__title {
+  font-family: var(--title-font-familly);
+  color: var(--title-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Compétences : 2 lignes équilibrées de 6 sur grand écran */
+@media screen and (min-width: 900px) {
+  .skills__info {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 860px;
+    margin-inline: auto;
+    row-gap: 2rem;
+  }
+}
+
+.contact__intro {
+  max-width: 30rem;
+}
+
+/* Sélecteur de langue En | Fr, à côté du bouton de thème */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-right: .75rem;
+  font-family: var(--title-font-familly);
+  font-size: var(--small-font-size);
+  color: var(--text-light-color);
+}
+
+.lang-switch a {
+  font-size: var(--small-font-size);
+  color: var(--text-light-color);
+  transition: color calc(var(--animation-duration) - 0.1s);
+}
+
+.lang-switch a:hover {
+  color: var(--title-color);
+}
+
+.lang-switch__current {
+  color: var(--title-color);
+  font-weight: var(--font-bold);
+}
+
+/* Plusieurs boutons dans un projet */
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+}
+
+/* Autres intérêts */
+.interests__container {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+}
+
+@media screen and (min-width: 900px) {
+  .interests__container {
+    margin-inline: auto;
+  }
+}
+
+.interests__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.5rem;
+  background-color: var(--container-color);
+  transition: transform calc(var(--animation-duration) - 0.1s);
+}
+
+.interests__card:hover {
+  transform: translateY(-4px);
+}
+
+.interests__card .skills__blob {
+  margin-bottom: 0;
+  background-color: var(--body-color);
+}
+
+.interests__title {
+  font-size: var(--medium-font-size);
+}
+
+.interests__card p {
+  font-size: calc(var(--small-font-size) + .1rem);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.interests__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--title-font-familly);
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+  border-bottom: 1px solid currentColor;
 }
