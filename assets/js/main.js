@@ -262,3 +262,39 @@ customObserver.observeElements(servicesCards, 'fade');
 /* Année du copyright à jour automatiquement */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* FAQ : animation d'ouverture/fermeture avec grid-template-rows (0fr -> 1fr).
+   <details> ferme son contenu instantanément ; on garde donc l'attribut "open"
+   jusqu'à la fin de la transition de fermeture. */
+document.querySelectorAll('.faq__item').forEach(item => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector('.faq__answer');
+    if (!summary || !answer) return;
+
+    item.classList.add('is-ready');
+    if (item.open) item.classList.add('is-open');
+
+    summary.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        if (!item.classList.contains('is-open')) {
+            // Ouverture : on affiche le contenu, puis on lance la transition à l'image suivante
+            item.open = true;
+            requestAnimationFrame(() => item.classList.add('is-open'));
+            return;
+        }
+
+        // Fermeture : on anime d'abord, puis on retire "open"
+        item.classList.remove('is-open');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+            item.open = false;
+            return;
+        }
+        answer.addEventListener('transitionend', function onEnd(ev) {
+            if (ev.propertyName !== 'grid-template-rows') return;
+            answer.removeEventListener('transitionend', onEnd);
+            if (!item.classList.contains('is-open')) item.open = false;
+        });
+    });
+});

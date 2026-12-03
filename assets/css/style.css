@@ -2107,14 +2107,45 @@ a:focus-visible {
   transition: transform calc(var(--animation-duration) - 0.1s);
 }
 
-.faq__item[open] summary::after {
+.faq__item.is-open summary::after {
   transform: rotate(45deg);
 }
 
+/* Animation d'ouverture : la ligne de grille passe de 0fr à 1fr,
+   ce qui anime la hauteur réelle du contenu sans la connaître. */
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--animation-duration) ease,
+    opacity var(--animation-duration) ease;
+}
+
+.faq__item.is-open .faq__answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq__answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .faq__item p {
-  margin-top: .75rem;
+  padding-top: .75rem;
   line-height: 1.6;
   font-size: calc(var(--small-font-size) + .1rem);
+}
+
+/* Sans JavaScript : <details> s'ouvre normalement, sans animation */
+.faq__item:not(.is-ready)[open] .faq__answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq__item:not(.is-ready)[open] summary::after {
+  transform: rotate(45deg);
 }
 
 /* Contact */
@@ -2130,6 +2161,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
