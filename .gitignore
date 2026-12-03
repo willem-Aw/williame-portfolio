@@ -41,3 +41,7 @@ tmp/
 *.bak
 # Archives de déploiement
 *.zip
+# Notes et guides privés
+SEO.md
+PERFORMANCE.md
+GITHUB-PROFILE-README.md
